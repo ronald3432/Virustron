@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: onix-host-premium
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DATA_DIR
+        value: /var/data
+      - key: BOT_TOKEN
+        sync: false
